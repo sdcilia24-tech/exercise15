@@ -7,6 +7,7 @@
 #define LOOP_DELAY_MS 100
 #define TRIGGER 11
 #define ECHO 12
+#define CONVFACTOR 58
 int timeHigh = 0;
 int timeLow = 0;
 int pulseWidth = 0;
@@ -59,7 +60,7 @@ void app_main(void){
     while(1){
         esp_timer_start_once(oneshot_timer, 1e-6);
         gpio_set_level(TRIGGER, 1);
-        printf("%d\n", pulseWidth / 58);
+        printf("%d\n", pulseWidth / CONVFACTOR);
         vTaskDelay(LOOP_DELAY_MS/ portTICK_PERIOD_MS);
     }  
 }
